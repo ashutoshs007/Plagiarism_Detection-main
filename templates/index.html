@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plagiarism Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .result-container {
+            margin-top: 20px;
+        }
+        .result-item {
+            background-color: #e0ffe0;
+            border: 1px solid #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .result-item h4 {
+            margin: 0 0 5px;
+            font-size: 1.1em;
+        }
+        .result-item p {
+            margin: 5px 0;
+        }
+        .result-item a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .result-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Plagiarism Checker</h1>
+    <form method="post" class="form-container">
+        <label for="api_key">API Key:</label>
+        <input type="text" id="api_key" name="api_key" required>
+        
+        <label for="text">Text:</label>
+        <textarea id="text" name="text" rows="6" required></textarea>
+       
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if result is not none %}
+    <div class="result-container">
+        <h2>Results:</h2>
+        {% for item in result %}
+            <div class="result-item">
+                <h4>Text:</h4>
+                <p>{{ item.sentence }}</p>
+                <h4>URL:</h4>
+                <p><a href="{{ item.url }}" target="_blank">{{ item.url }}</a></p>
+                <h4>Plagiarism Score:</h4>
+                <p>{{ item.score }}%</p>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>
